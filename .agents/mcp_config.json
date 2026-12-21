@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "genesis-symbiosis-mcp": {
+      "command": "python",
+      "args": [
+        "./backend/mcp_server.py"
+      ],
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      }
+    }
+  }
+}

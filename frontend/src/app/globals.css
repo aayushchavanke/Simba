@@ -1,0 +1,475 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/*
+ * SIMBA Design System — "Industrial Warm" palette
+ * Avoids generic AI colors (purple gradients, #10b981 green, blue links).
+ * One accent: warm copper #c2683a. Rest is disciplined warm neutrals.
+ * Follows 60-30-10: 60% background, 30% surface, 10% accent.
+ */
+
+:root {
+  /* 60% — Background (dominant) */
+  --bg-primary: #141210;
+  --bg-secondary: #1c1917;
+
+  /* 30% — Surfaces (cards, sections) */
+  --bg-card: #231f1b;
+  --bg-card-hover: #2a2520;
+  --bg-elevated: #332d27;
+
+  /* Text */
+  --text-primary: #f5f0eb;
+  --text-secondary: #a8998a;
+  --text-muted: #6d6053;
+
+  /* Borders — barely there */
+  --border-default: rgba(168, 153, 138, 0.1);
+  --border-strong: rgba(168, 153, 138, 0.2);
+
+  /* 10% — Accent (copper/terracotta — used sparingly) */
+  --accent: #c2683a;
+  --accent-hover: #d4794a;
+  --accent-glow: rgba(194, 104, 58, 0.25);
+  --accent-subtle: rgba(194, 104, 58, 0.08);
+
+  /* Semantic — only for specific states */
+  --status-success: #7a9e6e;
+  --status-warning: #c9a84c;
+  --status-info: #7a8fa8;
+  --status-danger: #b85450;
+
+  /* Glass */
+  --glass-bg: rgba(35, 31, 27, 0.7);
+  --glass-border: rgba(168, 153, 138, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* ========================================
+   Animations
+   ======================================== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(100%) scale(0.95); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes progress-bar {
+  from { width: 100%; }
+  to   { width: 0%; }
+}
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.6; }
+}
+
+.animate-fadeIn    { animation: fadeIn 0.35s ease-out forwards; }
+.animate-fadeInUp  { animation: fadeInUp 0.4s ease-out forwards; }
+.animate-slideDown { animation: slideDown 0.25s ease-out forwards; }
+.animate-toast-in  { animation: toast-in 0.3s cubic-bezier(0.21, 1.02, 0.73, 1) forwards; }
+.animate-pulse-subtle { animation: pulse-subtle 2s ease-in-out infinite; }
+
+/* Staggered children */
+.stagger-children > * { opacity: 0; animation: fadeInUp 0.35s ease-out forwards; }
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 60ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 120ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 180ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 240ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 300ms; }
+
+/* ========================================
+   Card System
+   ======================================== */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+  border-color: var(--border-strong);
+}
+
+.card-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+}
+
+/* ========================================
+   Form Inputs
+   ======================================== */
+.input-field {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: var(--text-primary);
+  font-size: 14px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  outline: none;
+  width: 100%;
+  font-family: 'Inter', sans-serif;
+}
+.input-field::placeholder { color: var(--text-muted); }
+.input-field:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+.input-field:hover:not(:focus) { border-color: var(--border-strong); }
+
+/* ========================================
+   Buttons — accent used ONLY on primary CTA
+   ======================================== */
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  transition: background 0.2s ease, transform 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+.btn-primary:active { transform: translateY(0); }
+.btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--border-default);
+  cursor: pointer;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  transition: background 0.2s ease, border-color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn-secondary:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-strong);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  transition: color 0.15s ease, background 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-ghost:hover {
+  background: rgba(168, 153, 138, 0.06);
+  color: var(--text-primary);
+}
+
+/* ========================================
+   Badges — all neutral except accent
+   ======================================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.badge-accent {
+  background: var(--accent-subtle);
+  color: var(--accent);
+  border: 1px solid rgba(194, 104, 58, 0.15);
+}
+
+.badge-neutral {
+  background: rgba(168, 153, 138, 0.06);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-default);
+}
+
+.badge-success {
+  background: rgba(122, 158, 110, 0.1);
+  color: var(--status-success);
+  border: 1px solid rgba(122, 158, 110, 0.15);
+}
+
+.badge-warning {
+  background: rgba(201, 168, 76, 0.1);
+  color: var(--status-warning);
+  border: 1px solid rgba(201, 168, 76, 0.15);
+}
+
+.badge-info {
+  background: rgba(122, 143, 168, 0.1);
+  color: var(--status-info);
+  border: 1px solid rgba(122, 143, 168, 0.15);
+}
+
+/* ========================================
+   Upload Zone
+   ======================================== */
+.upload-zone {
+  border: 2px dashed var(--border-strong);
+  border-radius: 14px;
+  padding: 28px;
+  text-align: center;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  cursor: pointer;
+}
+.upload-zone:hover, .upload-zone.drag-active {
+  border-color: var(--accent);
+  background: var(--accent-subtle);
+}
+
+/* ========================================
+   Progress Bar (toasts)
+   ======================================== */
+.progress-bar {
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+  animation: progress-bar 4s linear forwards;
+}
+
+/* ========================================
+   Scrollbar
+   ======================================== */
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: rgba(168, 153, 138, 0.12); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(168, 153, 138, 0.25); }
+
+/* ========================================
+   Selection
+   ======================================== */
+::selection {
+  background: rgba(194, 104, 58, 0.3);
+  color: var(--text-primary);
+}
+
+.portal-landing { min-height: 100vh; color: #f5f4ef; background: #111714; background-image: radial-gradient(ellipse at 18% 14%, rgba(51,113,94,.18), transparent 35%), radial-gradient(ellipse at 85% 82%, rgba(170,92,48,.13), transparent 34%), linear-gradient(135deg,#111714 0%,#171915 55%,#151410 100%); }
+.landing-topbar { height: 68px; border-bottom: 1px solid rgba(237,236,222,.12); display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(20px,5vw,72px); }
+.landing-brand { display: flex; align-items: center; gap: 11px; }
+.landing-brand strong { font-size: 15px; }
+.landing-brand > span:last-child { color: #89918b; font-size: 9px; letter-spacing: 1.4px; }
+.landing-mark { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; background: #c2683a; }
+.landing-database { color: #8ca99b; font-size: 11px; }
+.landing-content { max-width: 1020px; padding: clamp(56px,10vh,108px) 24px 42px; margin: 0 auto; }
+.landing-kicker,.portal-eyebrow { margin: 0 0 13px; font-size: 10px; font-weight: 700; letter-spacing: 1.55px; }
+.landing-kicker { color: #98b7a6; }
+.landing-content h1 { max-width: 700px; margin: 0; font-family: Georgia,'Times New Roman',serif; font-size: clamp(44px,7vw,76px); line-height: .99; font-weight: 500; }
+.landing-description { max-width: 520px; margin: 22px 0 38px; color: #a9b0aa; font-size: 15px; line-height: 1.7; }
+.portal-choice-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px; }
+.portal-choice { min-height: 250px; padding: 23px; text-align: left; color: #f6f4ed; border: 1px solid rgba(231,235,224,.14); border-radius: 8px; cursor: pointer; display: flex; flex-direction: column; transition: transform .18s ease,border-color .18s ease,background .18s ease; }
+.portal-choice:hover { transform: translateY(-3px); }
+.seller-choice { background: linear-gradient(145deg,rgba(194,104,58,.18),rgba(29,27,23,.92) 72%); }
+.seller-choice:hover { border-color: rgba(194,104,58,.65); }
+.buyer-choice { background: linear-gradient(145deg,rgba(48,139,123,.2),rgba(22,31,28,.94) 72%); }
+.buyer-choice:hover { border-color: rgba(70,174,153,.7); }
+.portal-choice-icon { width: 40px; height: 40px; border-radius: 8px; display: grid; place-items: center; margin-bottom: 22px; }
+.seller-choice .portal-choice-icon { color: #e39a6c; background: rgba(194,104,58,.18); }
+.buyer-choice .portal-choice-icon { color: #73c5b1; background: rgba(56,153,133,.2); }
+.portal-choice-label { color: #a8ada7; font-size: 9px; font-weight: 700; letter-spacing: 1.45px; }
+.portal-choice strong { margin-top: 10px; font-family: Georgia,'Times New Roman',serif; font-size: 29px; font-weight: 500; line-height: 1.12; }
+.portal-choice-bottom { margin-top: auto; padding-top: 22px; display: flex; align-items: center; justify-content: space-between; color: #b7bcb5; font-size: 11px; }
+.landing-footnote { margin-top: 22px; display: flex; gap: 20px; color: #87918a; font-size: 10px; }
+.auth-content { max-width: 1060px; margin: 0 auto; padding: clamp(48px,8vh,88px) 24px 52px; }
+.auth-intro h1 { max-width: 670px; margin: 0; font-family: Georgia,'Times New Roman',serif; font-size: clamp(42px,6vw,68px); line-height: 1; font-weight: 500; }
+.auth-intro .landing-description { margin-bottom: 28px; }
+.auth-layout { display: grid; grid-template-columns: minmax(230px,.7fr) minmax(0,1.3fr); gap: 14px; align-items: stretch; }
+.auth-form { padding: 20px; display: flex; flex-direction: column; gap: 10px; border: 1px solid rgba(237,236,222,.14); border-radius: 8px; background: rgba(19,24,21,.74); }
+.auth-form label { margin-top: 5px; color: #aab3ac; font-size: 10px; }
+.auth-form input { width: 100%; min-height: 39px; padding: 0 10px; border: 1px solid rgba(226,232,222,.15); border-radius: 6px; outline: none; color: #f1f3ec; background: rgba(5,9,7,.35); font-size: 12px; }
+.auth-form input:focus { border-color: #789d89; }
+.auth-submit { min-height: 40px; margin-top: 10px; border: 0; border-radius: 6px; background: #728d77; color: white; font-size: 12px; font-weight: 700; cursor: pointer; }
+.auth-submit:hover { background: #83a289; }
+.auth-submit:disabled { opacity: .6; cursor: wait; }
+.auth-error { margin: 0; color: #e78d81; font-size: 11px; }
+.auth-demo-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.auth-demo-account { min-height: 177px; padding: 15px; border: 1px solid rgba(231,235,224,.14); border-radius: 8px; display: flex; flex-direction: column; align-items: flex-start; text-align: left; color: #f4f3ec; cursor: pointer; }
+.auth-demo-account.seller-choice { background: linear-gradient(145deg,rgba(194,104,58,.18),rgba(29,27,23,.92) 75%); }
+.auth-demo-account.buyer-choice { background: linear-gradient(145deg,rgba(38,142,128,.2),rgba(22,31,28,.94) 75%); }
+.auth-demo-icon { width: 33px; height: 33px; display: grid; place-items: center; border-radius: 7px; }
+.seller-choice .auth-demo-icon { color: #e39a6c; background: rgba(194,104,58,.18); }
+.buyer-choice .auth-demo-icon { color: #73c5b1; background: rgba(56,153,133,.2); }
+.auth-demo-title { margin-top: 11px; font-size: 12px; font-weight: 700; }
+.auth-demo-email,.auth-demo-secret { margin-top: 5px; color: #b0b6ae; font-size: 10px; }
+.auth-demo-action { margin-top: auto; padding-top: 12px; color: #e1e4dd; font-size: 10px; }
+.auth-alternates { grid-column: 1 / -1; margin: 0; color: #8e9991; font-size: 9px; line-height: 1.5; }
+.portal-shell { --portal-accent: #c2683a; --portal-soft: rgba(194,104,58,.12); }
+.buyer-portal { --portal-accent: #268e80; --portal-soft: rgba(38,142,128,.13); --accent: #268e80; --accent-hover: #31a08f; --accent-subtle: rgba(38,142,128,.13); --accent-glow: rgba(38,142,128,.2); }
+.seller-portal { --portal-accent: #c2683a; --portal-soft: rgba(194,104,58,.12); }
+.portal-navbar { background: rgba(20,18,16,.96); border-color: var(--border-default); }
+.buyer-portal .portal-navbar { background: rgba(13,25,23,.97); }
+.portal-role-tag { display: inline-flex; gap: 6px; align-items: center; padding: 7px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+.seller-role-tag { color: #e49a6d; background: rgba(194,104,58,.12); }
+.buyer-role-tag { color: #70c6b4; background: rgba(38,142,128,.15); }
+.portal-home-button { min-height: 32px; padding: 0 9px; display: inline-flex; align-items: center; gap: 6px; color: #aaa69e; border: 1px solid var(--border-default); border-radius: 6px; background: transparent; cursor: pointer; font-size: 11px; }
+.portal-home-button:hover { color: #fff; border-color: var(--border-strong); }
+.portal-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
+.portal-section-heading h2 { margin: 0; color: var(--text-primary); font-size: 20px; font-weight: 650; }
+.portal-section-heading p:not(.portal-eyebrow) { margin: 6px 0 0; color: var(--text-muted); font-size: 12px; }
+.seller-eyebrow { color: #d28a5d; }
+.buyer-eyebrow { color: #58b5a3; }
+.portal-count { flex: 0 0 auto; padding: 7px 10px; border-radius: 6px; font-size: 11px; }
+.seller-count { color: #e49a6d; background: rgba(194,104,58,.12); }
+.buyer-count { color: #72c7b5; background: rgba(38,142,128,.15); }
+.buyer-match-section,.seller-bids,.buyer-bid-history { min-width: 0; }
+.buyer-match-list,.seller-bid-list,.buyer-submitted-list { display: grid; gap: 13px; }
+.buyer-match { overflow: hidden; padding: 17px; border: 1px solid rgba(65,151,136,.25); border-radius: 8px; background: linear-gradient(145deg,rgba(27,44,40,.88),rgba(28,25,22,.94)); }
+.buyer-match-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.buyer-match-top h3 { margin: 4px 0 0; font-size: 15px; color: #f4f3ec; }
+.buyer-volume { padding: 6px 8px; white-space: nowrap; border-radius: 5px; color: #8ed5c5; background: rgba(38,142,128,.14); font-size: 10px; }
+.buyer-party-line { margin-top: 15px; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #d3d7d1; font-size: 11px; }
+.buyer-party-line span { min-width: 0; display: inline-flex; align-items: center; gap: 6px; }
+.buyer-party-line span:first-child svg { color: #dc9062; flex: 0 0 auto; }
+.buyer-party-line span:last-child svg { color: #67c0aa; flex: 0 0 auto; }
+.buyer-party-line > svg { flex: 0 0 auto; color: #77837c; }
+.buyer-address { margin: 8px 0 10px; color: #8d9991; font-size: 10px; }
+.buyer-address span { padding: 0 5px; color: #59655e; }
+.factory-map-wrap { overflow: hidden; border: 1px solid rgba(188,199,189,.2); border-radius: 7px; background: #dce4df; }
+.factory-map { width: 100%; height: 205px; z-index: 0; }
+.factory-map .leaflet-popup-content { color: #242a25; font-size: 11px; line-height: 1.6; }
+.factory-map-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; padding: 7px 9px; color: #606d65; font-size: 9px; }
+.factory-map-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.factory-map-legend i { width: 8px; height: 8px; display: inline-block; border-radius: 50%; }
+.factory-map-legend .seller-dot { background: #c2683a; }
+.factory-map-legend .buyer-dot { background: #258f83; }
+.factory-map-empty { min-height: 80px; display: grid; place-items: center; color: #85928a; background: rgba(47,63,55,.3); font-size: 11px; }
+.buyer-impact-row { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; margin: 12px 0; }
+.buyer-impact-row div { min-width: 0; padding: 9px; border-radius: 6px; background: rgba(9,15,13,.38); }
+.buyer-impact-row span,.buyer-impact-row strong { display: block; }
+.buyer-impact-row span { color: #87938b; font-size: 9px; }
+.buyer-impact-row strong { margin-top: 4px; color: #e7e8e1; font-size: 11px; }
+.buyer-impact-row .buyer-green { color: #79cbb3; }
+.buyer-bid-row { display: grid; grid-template-columns: minmax(110px,1fr) minmax(130px,.85fr) auto; align-items: center; gap: 10px; padding-top: 12px; border-top: 1px solid rgba(188,199,189,.12); }
+.buyer-bid-row label { color: #e6e6df; font-size: 11px; font-weight: 650; }
+.buyer-bid-row label small { display: block; margin-top: 3px; color: #8a9991; font-size: 9px; font-weight: 400; }
+.buyer-bid-input { height: 37px; display: flex; align-items: center; gap: 7px; padding: 0 9px; border: 1px solid rgba(85,169,150,.34); border-radius: 6px; background: rgba(11,20,18,.7); color: #70c6b4; }
+.buyer-bid-input input { width: 100%; min-width: 0; outline: none; border: 0; background: transparent; color: #f1f3ec; font-size: 12px; }
+.buyer-submit { min-height: 37px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 0; border-radius: 6px; background: #268e80; color: white; font-size: 11px; font-weight: 700; cursor: pointer; }
+.buyer-submit:hover { background: #31a08f; }
+.buyer-submit:disabled { opacity: .55; cursor: wait; }
+.buyer-estimate { margin: 8px 0 0; color: #91a098; text-align: right; font-size: 10px; }
+.buyer-estimate strong { color: #e9eee7; }
+.buyer-empty,.seller-bid-empty { min-height: 140px; display: grid; place-items: center; padding: 24px; border: 1px dashed rgba(130,151,139,.25); border-radius: 8px; color: #969f98; text-align: center; font-size: 12px; }
+.seller-bids { padding: 21px; border: 1px solid rgba(194,104,58,.2); border-radius: 8px; background: linear-gradient(145deg,rgba(45,31,24,.45),rgba(31,28,24,.75)); }
+.seller-highest-action,.seller-accept { min-height: 36px; padding: 0 11px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid rgba(218,145,98,.3); border-radius: 6px; background: rgba(194,104,58,.15); color: #f0ae7f; cursor: pointer; font-size: 10px; font-weight: 700; }
+.seller-highest-action:hover,.seller-accept:hover { background: rgba(194,104,58,.26); }
+.seller-bid { display: grid; grid-template-columns: 34px minmax(0,1fr) auto auto; align-items: center; gap: 13px; padding: 13px; border: 1px solid rgba(219,205,185,.11); border-radius: 7px; background: rgba(12,12,10,.26); }
+.seller-bid-leading { border-color: rgba(218,145,98,.38); background: rgba(194,104,58,.07); }
+.seller-bid-rank { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 6px; background: rgba(218,145,98,.12); color: #e6a478; font-size: 11px; font-weight: 700; }
+.seller-bid-main { min-width: 0; }
+.seller-bid-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; color: #f4eee8; font-size: 12px; }
+.seller-bid-main p { overflow: hidden; margin: 5px 0 0; color: #9e938b; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; }
+.seller-leading-tag { padding: 3px 5px; border-radius: 4px; color: #f0ad7e; background: rgba(194,104,58,.17); font-size: 8px; }
+.seller-bid-price { display: grid; gap: 3px; text-align: right; }
+.seller-bid-price strong { color: #f2b083; font-size: 13px; }
+.seller-bid-price small,.seller-bid-price span { color: #a39a91; font-size: 9px; font-weight: 400; }
+.seller-bid-price .seller-bid-premium { color: #d9a276; }
+.seller-accept { color: #efc2a0; }
+.seller-bid-history { margin-top: 22px; }
+.seller-bid-history h3 { color: #c7b9ac; font-size: 12px; }
+.seller-history-row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(219,205,185,.08); color: #aaa097; font-size: 10px; }
+.seller-history-accepted { color: #90bd9f; }
+.buyer-submitted-bid { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 20px; padding: 15px; border: 1px solid rgba(65,151,136,.2); border-radius: 7px; background: rgba(26,41,37,.5); }
+.buyer-submitted-bid div { display: grid; gap: 5px; }
+.buyer-submitted-bid strong { color: #ecf1eb; font-size: 12px; }
+.buyer-submitted-bid span { color: #96a39b; font-size: 10px; }
+.bid-status { padding: 6px 8px; border-radius: 5px; background: rgba(38,142,128,.13); color: #77c8b6 !important; }
+.bid-status-accepted { color: #9dcc9e !important; background: rgba(91,143,92,.13); }
+.seller-awaiting-bid { color: #9a9388; font-size: 10px; }
+.price-floor-notice { margin: -6px 0 13px; padding: 9px 11px; border-left: 2px solid #9b9b60; background: rgba(151,151,79,.08); color: #bbb99a; font-size: 10px; line-height: 1.5; }
+.buyer-portal .btn-primary { background: #268e80; }
+.buyer-portal .btn-primary:hover { background: #31a08f; }
+.buyer-portal .badge-accent { color: #72c7b5; background: rgba(38,142,128,.15); border-color: rgba(38,142,128,.25); }
+.buyer-portal .text-amber-400 { color: #72c7b5 !important; }
+.buyer-portal .card { border-color: rgba(65,151,136,.16); }
+.buyer-portal .upload-zone:hover,.buyer-portal .upload-zone.drag-active { border-color: #268e80; background: rgba(38,142,128,.12); }
+.buyer-portal .input-field:focus { border-color: #268e80; box-shadow: 0 0 0 3px rgba(38,142,128,.19); }
+.stream-row-selected { box-shadow: 0 0 0 1px currentColor; }
+.buyer-stream-selected { border-color: rgba(80,184,162,.55); background: rgba(38,142,128,.11); color: #71c8b5; }
+.seller-stream-selected { border-color: rgba(218,145,98,.55); background: rgba(194,104,58,.1); color: #e8a276; }
+
+@media (max-width: 1023px) {
+  .buyer-match-panel { order: -1; }
+}
+
+@media (max-width: 700px) {
+  .landing-topbar { padding: 0 17px; }
+  .landing-brand > span:last-child,.landing-database { display: none; }
+  .landing-content { padding-top: 55px; }
+  .portal-choice-grid { grid-template-columns: 1fr; }
+  .portal-choice { min-height: 220px; }
+  .landing-footnote { flex-wrap: wrap; gap: 9px 16px; }
+  .portal-section-heading { align-items: flex-start; }
+  .buyer-bid-row { grid-template-columns: 1fr 1fr; }
+  .buyer-bid-row label,.buyer-submit { grid-column: 1 / -1; }
+  .seller-bids { padding: 15px; }
+  .seller-bid { grid-template-columns: 29px minmax(0,1fr) auto; gap: 9px; }
+  .seller-bid-main { grid-column: 2 / 4; }
+  .seller-bid-price { grid-column: 2; text-align: left; }
+  .seller-accept { grid-column: 3; grid-row: 2; }
+  .buyer-submitted-bid { grid-template-columns: 1fr auto; gap: 10px; }
+  .buyer-submitted-bid > :last-child { grid-column: 1 / -1; justify-self: start; }
+  .buyer-impact-row { grid-template-columns: 1fr; }
+  .auth-content { padding-top: 42px; }
+  .auth-layout { grid-template-columns: 1fr; }
+  .auth-demo-list { order: -1; }
+}

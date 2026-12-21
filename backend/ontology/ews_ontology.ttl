@@ -1,0 +1,339 @@
+@prefix ews: <http://example.org/ews/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ieo: <http://example.org/ieo/> .
+
+# ==============================================================================
+# European Waste Catalogue (EWC) / European Waste System (EWS) RDF Ontology
+# Integrated with Industrial Ecology Ontology (IEO) for Industrial Symbiosis
+# ==============================================================================
+
+# --- Ontology Class Definitions ---
+ews:WasteCategory rdf:type rdfs:Class ;
+    rdfs:label "Waste Category (2-Digit EWC Chapter)" ;
+    rdfs:comment "Top-level chapter classification in the European Waste Catalogue." .
+
+ews:WasteSubCategory rdf:type rdfs:Class ;
+    rdfs:label "Waste Sub-Category (4-Digit EWC Subchapter)" ;
+    rdfs:comment "Intermediate branch representing specific industrial activities or processes." .
+
+ews:WasteMaterial rdf:type rdfs:Class ;
+    rdfs:label "Specific Waste Material (6-Digit EWC Code)" ;
+    rdfs:comment "Specific industrial waste or by-product stream entity." .
+
+ews:ChemicalProperty rdf:type rdfs:Class ;
+    rdfs:label "Chemical Property" ;
+    rdfs:comment "Chemical composition or physical characteristic (e.g. Silicates, Cellulose, Alkali, Calcium Sulfate)." .
+
+ews:SymbiosisApplication rdf:type rdfs:Class ;
+    rdfs:label "Symbiosis Target Application" ;
+    rdfs:comment "Downstream industrial manufacturing process capable of utilizing the waste material as secondary feedstock." .
+
+# --- Property / Predicate Definitions ---
+ews:hasChemicalProperty rdf:type rdf:Property ;
+    rdfs:domain ews:WasteMaterial ;
+    rdfs:range ews:ChemicalProperty ;
+    rdfs:label "has chemical property" .
+
+ews:hasPhysicalState rdf:type rdf:Property ;
+    rdfs:domain ews:WasteMaterial ;
+    rdfs:label "has physical state" .
+
+ews:typicalPhMin rdf:type rdf:Property ;
+    rdfs:domain ews:WasteMaterial ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "typical pH minimum" .
+
+ews:typicalPhMax rdf:type rdf:Property ;
+    rdfs:domain ews:WasteMaterial ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "typical pH maximum" .
+
+ews:originatesFromIndustry rdf:type rdf:Property ;
+    rdfs:domain ews:WasteMaterial ;
+    rdfs:label "originates from industry sector" .
+
+ews:suitableForApplication rdf:type rdf:Property ;
+    rdfs:domain ews:WasteMaterial ;
+    rdfs:range ews:SymbiosisApplication ;
+    rdfs:label "suitable for symbiosis application" .
+
+ews:substitutesRawMaterial rdf:type rdf:Property ;
+    rdfs:domain ews:WasteMaterial ;
+    rdfs:label "substitutes virgin raw material" .
+
+ews:ewcCodeFormatted rdf:type rdf:Property ;
+    rdfs:domain ews:WasteMaterial ;
+    rdfs:range xsd:string ;
+    rdfs:label "formatted 6-digit EWC code" .
+
+# ==============================================================================
+# EWS CHAPTER 02: Wastes from agriculture, horticulture, aquaculture, forestry, hunting and fishing, food preparation and processing
+# ==============================================================================
+ews:Chapter02 rdf:type ews:WasteCategory ;
+    rdfs:label "Wastes from agriculture, horticulture, forestry and food processing" ;
+    ews:ewcCodeFormatted "02" .
+
+ews:SubChapter02_01 rdf:type ews:WasteSubCategory ;
+    rdfs:label "Wastes from agriculture, horticulture, aquaculture, forestry, hunting and fishing" ;
+    rdfs:subClassOf ews:Chapter02 ;
+    ews:ewcCodeFormatted "02 01" .
+
+ews:Code_02_01_03 rdf:type ews:WasteMaterial ;
+    rdfs:label "Plant-tissue waste" ;
+    rdfs:subClassOf ews:SubChapter02_01 ;
+    ews:ewcCodeFormatted "02 01 03" ;
+    ews:hasChemicalProperty "Lignocellulose", "Cellulose", "Hemicellulose", "Silica" ;
+    ews:hasPhysicalState "Solid / Fibrous Biomass" ;
+    ews:typicalPhMin 5.5 ;
+    ews:typicalPhMax 7.2 ;
+    ews:originatesFromIndustry "Sugar Refining, Grain Milling & Agriculture" ;
+    ews:suitableForApplication ews:App_MoldedPulpPackaging, ews:App_BioComposites, ews:App_PelletizedBiofuel ;
+    ews:substitutesRawMaterial "Virgin Wood Pulp, Expanded Polystyrene (EPS), Coal / Heavy Fuel Oil" .
+
+ews:SubChapter02_07 rdf:type ews:WasteSubCategory ;
+    rdfs:label "Wastes from the production of alcoholic and non-alcoholic beverages" ;
+    rdfs:subClassOf ews:Chapter02 ;
+    ews:ewcCodeFormatted "02 07" .
+
+ews:Code_02_07_04 rdf:type ews:WasteMaterial ;
+    rdfs:label "Materials unsuitable for consumption or processing" ;
+    rdfs:subClassOf ews:SubChapter02_07 ;
+    ews:ewcCodeFormatted "02 07 04" ;
+    ews:hasChemicalProperty "Crude Protein", "Dietary Fiber", "Beta-Glucan", "Organic Nitrogen" ;
+    ews:hasPhysicalState "Wet Mash / Slurry / Cake" ;
+    ews:typicalPhMin 5.8 ;
+    ews:typicalPhMax 6.8 ;
+    ews:originatesFromIndustry "Brewing, Distilling & Malting" ;
+    ews:suitableForApplication ews:App_LivestockFeedPellets, ews:App_BiogasAnaerobicDigestion ;
+    ews:substitutesRawMaterial "Imported Soybean Meal, Corn Gluten Feed, Natural Gas" .
+
+# ==============================================================================
+# EWS CHAPTER 06: Wastes from inorganic chemical processes
+# ==============================================================================
+ews:Chapter06 rdf:type ews:WasteCategory ;
+    rdfs:label "Wastes from inorganic chemical processes" ;
+    ews:ewcCodeFormatted "06" .
+
+ews:SubChapter06_02 rdf:type ews:WasteSubCategory ;
+    rdfs:label "Wastes from the MFSU of bases" ;
+    rdfs:subClassOf ews:Chapter06 ;
+    ews:ewcCodeFormatted "06 02" .
+
+ews:Code_06_02_04 rdf:type ews:WasteMaterial ;
+    rdfs:label "Sodium and potassium hydroxide" ;
+    rdfs:subClassOf ews:SubChapter06_02 ;
+    ews:ewcCodeFormatted "06 02 04" ;
+    ews:hasChemicalProperty "Sodium Hydroxide (NaOH)", "Alkaline Salts", "Sulfides" ;
+    ews:hasPhysicalState "Liquid / Aqueous Effluent" ;
+    ews:typicalPhMin 12.0 ;
+    ews:typicalPhMax 14.0 ;
+    ews:originatesFromIndustry "Petroleum Refining, Chemical Manufacturing & Etching" ;
+    ews:suitableForApplication ews:App_PulpDelignification, ews:App_AcidEffluentNeutralization ;
+    ews:substitutesRawMaterial "Commercial Liquid Caustic Soda (NaOH 48%)" .
+
+ews:SubChapter06_09 rdf:type ews:WasteSubCategory ;
+    rdfs:label "Wastes from the MFSU of phosphorus chemicals and phosphorus chemical processes" ;
+    rdfs:subClassOf ews:Chapter06 ;
+    ews:ewcCodeFormatted "06 09" .
+
+ews:Code_06_09_04 rdf:type ews:WasteMaterial ;
+    rdfs:label "Calcium-based reaction wastes other than those mentioned in 06 09 03" ;
+    rdfs:subClassOf ews:SubChapter06_09 ;
+    ews:ewcCodeFormatted "06 09 04" ;
+    ews:hasChemicalProperty "Calcium Sulfate Dihydrate (CaSO4·2H2O)", "Phosphates", "Fluorides" ;
+    ews:hasPhysicalState "Damp Cake / Powder" ;
+    ews:typicalPhMin 3.5 ;
+    ews:typicalPhMax 5.5 ;
+    ews:originatesFromIndustry "Phosphoric Acid & Fertilizer Manufacturing" ;
+    ews:suitableForApplication ews:App_PlasterboardDrywall, ews:App_CementRetarder, ews:App_SoilRemediation ;
+    ews:substitutesRawMaterial "Mined Natural Mined Gypsum Rock" .
+
+# ==============================================================================
+# EWS CHAPTER 10: Wastes from thermal processes
+# ==============================================================================
+ews:Chapter10 rdf:type ews:WasteCategory ;
+    rdfs:label "Wastes from thermal processes" ;
+    ews:ewcCodeFormatted "10" .
+
+ews:SubChapter10_01 rdf:type ews:WasteSubCategory ;
+    rdfs:label "Wastes from power stations and other combustion plants" ;
+    rdfs:subClassOf ews:Chapter10 ;
+    ews:ewcCodeFormatted "10 01" .
+
+ews:Code_10_01_02 rdf:type ews:WasteMaterial ;
+    rdfs:label "Coal fly ash" ;
+    rdfs:subClassOf ews:SubChapter10_01 ;
+    ews:ewcCodeFormatted "10 01 02" ;
+    ews:hasChemicalProperty "Reactive Silicates (SiO2)", "Alumina (Al2O3)", "Iron Oxide (Fe2O3)", "Pozzolanic Compounds" ;
+    ews:hasPhysicalState "Fine Powder" ;
+    ews:typicalPhMin 8.5 ;
+    ews:typicalPhMax 11.5 ;
+    ews:originatesFromIndustry "Thermal Power Generation & Heavy Combustion Plants" ;
+    ews:suitableForApplication ews:App_PozzolanicPortlandCement, ews:App_GeopolymerConcrete, ews:App_AACBlocks ;
+    ews:substitutesRawMaterial "Ordinary Portland Clinker, River Sand Aggregate" .
+
+ews:SubChapter10_02 rdf:type ews:WasteSubCategory ;
+    rdfs:label "Wastes from the iron and steel industry" ;
+    rdfs:subClassOf ews:Chapter10 ;
+    ews:ewcCodeFormatted "10 02" .
+
+ews:Code_10_02_02 rdf:type ews:WasteMaterial ;
+    rdfs:label "Unprocessed slag" ;
+    rdfs:subClassOf ews:SubChapter10_02 ;
+    ews:ewcCodeFormatted "10 02 02" ;
+    ews:hasChemicalProperty "Calcium Silicates", "Aluminosilicates", "Magnesium Oxide (MgO)" ;
+    ews:hasPhysicalState "Granular / Glassy Aggregate" ;
+    ews:typicalPhMin 9.0 ;
+    ews:typicalPhMax 11.0 ;
+    ews:originatesFromIndustry "Iron and Steel Manufacturing / Blast Furnaces" ;
+    ews:suitableForApplication ews:App_GGBFSCement, ews:App_RoadSubBaseAggregate ;
+    ews:substitutesRawMaterial "Portland Cement Clinker, Crushed Basalt Stone Aggregate" .
+
+ews:SubChapter10_13 rdf:type ews:WasteSubCategory ;
+    rdfs:label "Wastes from manufacture of other glass and glass products" ;
+    rdfs:subClassOf ews:Chapter10 ;
+    ews:ewcCodeFormatted "10 13" .
+
+ews:Code_10_13_04 rdf:type ews:WasteMaterial ;
+    rdfs:label "Wastes from calcination and hydration of lime" ;
+    rdfs:subClassOf ews:SubChapter10_13 ;
+    ews:ewcCodeFormatted "10 13 04" ;
+    ews:hasChemicalProperty "Calcium Carbonate (CaCO3)", "Calcium Hydroxide (Ca(OH)2)" ;
+    ews:hasPhysicalState "Fine Slurry / Sludge" ;
+    ews:typicalPhMin 11.0 ;
+    ews:typicalPhMax 13.0 ;
+    ews:originatesFromIndustry "Lime Production & Sugar Decoloration" ;
+    ews:suitableForApplication ews:App_FlueGasDesulfurization, ews:App_SoilConditioning ;
+    ews:substitutesRawMaterial "Quicklime (CaO), Mined Limestone" .
+
+# ==============================================================================
+# EWS CHAPTER 17: Construction and demolition wastes (including excavated soil)
+# ==============================================================================
+ews:Chapter17 rdf:type ews:WasteCategory ;
+    rdfs:label "Construction and demolition wastes" ;
+    ews:ewcCodeFormatted "17" .
+
+ews:SubChapter17_08 rdf:type ews:WasteSubCategory ;
+    rdfs:label "Gypsum-based construction material" ;
+    rdfs:subClassOf ews:Chapter17 ;
+    ews:ewcCodeFormatted "17 08" .
+
+ews:Code_17_08_02 rdf:type ews:WasteMaterial ;
+    rdfs:label "Gypsum-based construction materials other than those mentioned in 17 08 01" ;
+    rdfs:subClassOf ews:SubChapter17_08 ;
+    ews:ewcCodeFormatted "17 08 02" ;
+    ews:hasChemicalProperty "Calcium Sulfate Dihydrate (CaSO4·2H2O)", "Inert Fillers" ;
+    ews:hasPhysicalState "Solid Panels / Crushed Core" ;
+    ews:typicalPhMin 6.5 ;
+    ews:typicalPhMax 7.5 ;
+    ews:originatesFromIndustry "Construction & Demolition, Interior Finishing" ;
+    ews:suitableForApplication ews:App_PlasterboardDrywall, ews:App_CementRetarder ;
+    ews:substitutesRawMaterial "Virgin Gypsum Mineral Rock" .
+
+# ==============================================================================
+# Downstream Symbiosis Target Applications
+# ==============================================================================
+ews:App_MoldedPulpPackaging rdf:type ews:SymbiosisApplication ;
+    rdfs:label "Biodegradable Molded Pulp Packaging & Tableware" ;
+    ieo:targetIndustry "Sustainable Packaging Manufacturing" ;
+    ieo:transformationProcess "Thermo-mechanical pulping -> Hydraulic thermoforming -> Die cutting" ;
+    ieo:averageCo2AbatementPerTon 2.45 .
+
+ews:App_BioComposites rdf:type ews:SymbiosisApplication ;
+    rdfs:label "Natural Fiber Reinforced Polymer Bio-Composites" ;
+    ieo:targetIndustry "Automotive Interior & Construction Panels" ;
+    ieo:transformationProcess "Fiber chopping -> Surface silanization -> Extrusion compounding with polypropylene" ;
+    ieo:averageCo2AbatementPerTon 1.80 .
+
+ews:App_PelletizedBiofuel rdf:type ews:SymbiosisApplication ;
+    rdfs:label "High-Density Biomass Briquettes & Solid Biofuel" ;
+    ieo:targetIndustry "Industrial Boiler Heat Generation" ;
+    ieo:transformationProcess "Rotary drying -> Hammer milling -> High-pressure mechanical briquetting" ;
+    ieo:averageCo2AbatementPerTon 1.55 .
+
+ews:App_LivestockFeedPellets rdf:type ews:SymbiosisApplication ;
+    rdfs:label "High-Protein Animal Nutrition & Aquaculture Pellets" ;
+    ieo:targetIndustry "Dairy Cattle & Aquaculture Nutrition" ;
+    ieo:transformationProcess "Low-temperature vacuum dewatering -> Fine milling -> Vitamin enrichment & extrusion" ;
+    ieo:averageCo2AbatementPerTon 1.70 .
+
+ews:App_BiogasAnaerobicDigestion rdf:type ews:SymbiosisApplication ;
+    rdfs:label "Biomethane via High-Rate Anaerobic Digestion" ;
+    ieo:targetIndustry "Renewable Compressed Bio-Gas (CBG) Fuel" ;
+    ieo:transformationProcess "Mesophilic anaerobic digestion -> Chemical H2S scrubber -> Pressure swing adsorption (PSA)" ;
+    ieo:averageCo2AbatementPerTon 1.40 .
+
+ews:App_PozzolanicPortlandCement rdf:type ews:SymbiosisApplication ;
+    rdfs:label "Pozzolanic Portland Cement (PPC 40% Pozzolana Blend)" ;
+    ieo:targetIndustry "Infrastructure, Ready-Mix Concrete & Precast" ;
+    ieo:transformationProcess "Electrostatic air separation -> Ball mill inter-grinding with OPC clinker" ;
+    ieo:averageCo2AbatementPerTon 1.15 .
+
+ews:App_GeopolymerConcrete rdf:type ews:SymbiosisApplication ;
+    rdfs:label "Zero-Clinker Geopolymer Concrete & Paver Blocks" ;
+    ieo:targetIndustry "Precast Concrete & Heavy Infrastructure" ;
+    ieo:transformationProcess "Alkali activation (Sodium Silicate + NaOH) -> Ambient curing poly-condensation" ;
+    ieo:averageCo2AbatementPerTon 1.95 .
+
+ews:App_AACBlocks rdf:type ews:SymbiosisApplication ;
+    rdfs:label "Autoclaved Aerated Concrete (AAC) Lightweight Masonry Blocks" ;
+    ieo:targetIndustry "Green Building Envelope Materials" ;
+    ieo:transformationProcess "Slurry blending with aluminum powder foaming agent -> 12-bar steam autoclave curing" ;
+    ieo:averageCo2AbatementPerTon 0.90 .
+
+ews:App_GGBFSCement rdf:type ews:SymbiosisApplication ;
+    rdfs:label "Ground Granulated Blast Furnace Slag (GGBFS 65% Clinker Replacement)" ;
+    ieo:targetIndustry "Marine Infrastructure & High Sulfate-Resistant Concrete" ;
+    ieo:transformationProcess "High-pressure grinding roll (HPGR) -> Blain fineness > 450 m2/kg classification" ;
+    ieo:averageCo2AbatementPerTon 1.25 .
+
+ews:App_RoadSubBaseAggregate rdf:type ews:SymbiosisApplication ;
+    rdfs:label "Engineered Highway Sub-Base & Bituminous Pavement Aggregate" ;
+    ieo:targetIndustry "Civil Road & Highway Construction" ;
+    ieo:transformationProcess "Impact crushing -> Vibratory screening -> Moisture conditioning compaction" ;
+    ieo:averageCo2AbatementPerTon 0.65 .
+
+ews:App_PlasterboardDrywall rdf:type ews:SymbiosisApplication ;
+    rdfs:label "Synthetic Gypsum Drywall Plasterboard & Acoustic Ceiling Panels" ;
+    ieo:targetIndustry "Interior Building Construction" ;
+    ieo:transformationProcess "Water-wash neutralization -> Flash calcination to Hemihydrate (Stucco) -> Continuous board line" ;
+    ieo:averageCo2AbatementPerTon 0.95 .
+
+ews:App_CementRetarder rdf:type ews:SymbiosisApplication ;
+    rdfs:label "Setting Time Retarder in Portland Clinker Grinding" ;
+    ieo:targetIndustry "Cement Manufacturing" ;
+    ieo:transformationProcess "Direct volumetric dosing (4-5 wt%) into final finish cement grinding mill" ;
+    ieo:averageCo2AbatementPerTon 0.75 .
+
+ews:App_SoilRemediation rdf:type ews:SymbiosisApplication ;
+    rdfs:label "Sodic Soil Reclamation & Agricultural Calcium Amendment" ;
+    ieo:targetIndustry "Agricultural Land Restoration" ;
+    ieo:transformationProcess "Rotary drum drying -> Granulation to 2-4mm broadcast pellets" ;
+    ieo:averageCo2AbatementPerTon 0.60 .
+
+ews:App_PulpDelignification rdf:type ews:SymbiosisApplication ;
+    rdfs:label "Kraft Pulp Delignification & Bleaching Chemical Makeup" ;
+    ieo:targetIndustry "Pulp & Paper Mills" ;
+    ieo:transformationProcess "Multi-media filtration -> Wet air oxidation of mercaptans -> Dosing in chemical recovery loop" ;
+    ieo:averageCo2AbatementPerTon 2.10 .
+
+ews:App_AcidEffluentNeutralization rdf:type ews:SymbiosisApplication ;
+    rdfs:label "Industrial Acid Effluent In-Situ Neutralization & Heavy Metal Precipitation" ;
+    ieo:targetIndustry "Chemical & Metal Finishing Effluent Treatment (ETP)" ;
+    ieo:transformationProcess "Controlled pH-feedback dosing into equalized neutralization tank" ;
+    ieo:averageCo2AbatementPerTon 1.35 .
+
+ews:App_FlueGasDesulfurization rdf:type ews:SymbiosisApplication ;
+    rdfs:label "Flue Gas Desulfurization (FGD) SOx Scrubbing Reagent" ;
+    ieo:targetIndustry "Thermal Power & Smelting Emissions Abatement" ;
+    ieo:transformationProcess "Wet ball-mill slaking -> Spray nozzle injection in wet scrubber absorber tower" ;
+    ieo:averageCo2AbatementPerTon 1.05 .
+
+ews:App_SoilConditioning rdf:type ews:SymbiosisApplication ;
+    rdfs:label "Acid Soil Liming & Soil Stabilization Binder" ;
+    ieo:targetIndustry "Agriculture & Geotechnical Soil Stabilization" ;
+    ieo:transformationProcess "De-watering -> Rotary drying -> Agricultural lime distribution" ;
+    ieo:averageCo2AbatementPerTon 0.70 .

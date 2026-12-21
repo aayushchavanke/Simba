@@ -1,0 +1,12 @@
+================================================================================
+INDUSTRIAL BY-PRODUCT TRANSFER MANIFEST
+================================================================================
+Waste Stream: Coal Fly Ash (Class F Silica)
+Producer: Bhilai Super Thermal Power Station
+Dispatch Origin: 492001 (Chhattisgarh, India)
+Monthly Output: 650 MT
+pH Level: 9.4
+Moisture Percentage: 2.2%
+EWC Classification: 10 01 02 (Coal fly ash)
+Target Reuse: PPC Cement Blending & Ready-Mix Concrete
+================================================================================

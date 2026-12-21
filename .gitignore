@@ -1,0 +1,20 @@
+# Dependencies
+node_modules
+__pycache__
+*.pyc
+.env
+.env.local
+
+# Builds
+.next
+out
+dist
+build
+
+# Neo4j volumes
+neo4j_data/
+neo4j_logs/
+
+# System files
+.DS_Store
+Thumbs.db
